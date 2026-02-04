@@ -15,10 +15,9 @@ export function VideoPlayer() {
 
   // Pause video when Activity hides this component
   useLayoutEffect(() => {
+    const video = videoRef.current
     return () => {
-      if (videoRef.current) {
-        videoRef.current.pause()
-      }
+      video?.pause()
     }
   }, [])
 
