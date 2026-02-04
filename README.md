@@ -4,14 +4,14 @@ A Next.js demo showcasing React's [`Activity`](https://react.dev/reference/react
 
 ## Patterns Demonstrated
 
-| Pattern | Component | What it shows |
-|---------|-----------|---------------|
-| **DOM State Preservation** | `FiltersPanel` | `<details>`, inputs, checkboxes persist when hidden |
-| **Tabs & Navigation** | `DataViewer` | List/table views preserve scroll, selection, sort |
-| **Prerendering Hidden Content** | `ProductReviews` | Data fetches while hidden, instant reveal |
-| **Reset on Hide** | `NewsletterForm` | Shows success message, resets when sidebar hidden |
-| **Effect Cleanup** | `LiveTimer` | Interval pauses when hidden, resumes when shown |
-| **Media Cleanup** | `VideoPlayer` | Video pauses automatically when hidden |
+| Pattern                         | Component        | What it shows                                       |
+| ------------------------------- | ---------------- | --------------------------------------------------- |
+| **DOM State Preservation**      | `FiltersPanel`   | `<details>`, inputs, checkboxes persist when hidden |
+| **Tabs & Navigation**           | `DataViewer`     | List/table views preserve scroll, selection, sort   |
+| **Prerendering Hidden Content** | `ProductReviews` | Data fetches while hidden, instant reveal           |
+| **Reset on Hide**               | `NewsletterForm` | Shows success message, resets when sidebar hidden   |
+| **Effect Cleanup**              | `LiveTimer`      | Interval pauses when hidden, resumes when shown     |
+| **Media Cleanup**               | `VideoPlayer`    | Video pauses automatically when hidden              |
 
 ## Getting Started
 
