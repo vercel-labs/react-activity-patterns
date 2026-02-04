@@ -315,12 +315,14 @@ details > div {
    ========================================================================== */
 
 .table-view {
+  width: 100%;
   max-height: 400px;
   overflow: auto;
 }
 
 .table-view table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: clamp(0.75rem, 2.5vw, 0.875rem);
 }
@@ -330,6 +332,23 @@ details > div {
   padding: 0.5rem;
   border-bottom: 1px solid var(--border);
   text-align: left;
+}
+
+.table-view th:nth-child(1),
+.table-view td:nth-child(1) {
+  width: 35%;
+}
+
+.table-view th:nth-child(2),
+.table-view td:nth-child(2) {
+  width: 30%;
+}
+
+.table-view th:nth-child(3),
+.table-view td:nth-child(3),
+.table-view th:nth-child(4),
+.table-view td:nth-child(4) {
+  width: 17.5%;
 }
 
 .table-view th {
@@ -509,18 +528,3 @@ details > div {
 /* Responsive
    ========================================================================== */
 
-@media (min-width: 30rem) {
-  .table-view th,
-  .table-view td {
-    padding: 0.75rem;
-  }
-
-  .table-view th button {
-    padding: 0.75rem;
-    padding-right: 1.5rem;
-  }
-
-  .table-view th button .sort-indicator {
-    right: 0.5rem;
-  }
-}
