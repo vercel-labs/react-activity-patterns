@@ -6,7 +6,7 @@
  * - <input> values (text, range)
  * - Checkbox checked states
  *
- * Toggle the sidebar to see that all state is preserved when hidden.
+ * Switch tabs to see that all state is preserved when hidden.
  */
 export function FiltersPanel() {
   return (

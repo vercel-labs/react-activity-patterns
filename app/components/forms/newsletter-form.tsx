@@ -7,8 +7,7 @@ import { useState, useRef, useLayoutEffect, useTransition } from 'react'
  *
  * This component demonstrates resetting state when Activity hides:
  * - Shows a success message after submission
- * - Resets to the form when the sidebar is hidden and shown again
- * - Uses ref cleanup to reset DOM state (form fields)
+ * - Resets to the form when you switch tabs and return
  * - Uses useLayoutEffect cleanup to reset React state
  */
 export function NewsletterForm() {
@@ -30,7 +29,7 @@ export function NewsletterForm() {
     return (
       <div className="newsletter-form">
         <p className="success-message">Thanks for signing up!</p>
-        <p className="text-muted">Hide the sidebar to reset this form.</p>
+        <p className="text-muted">Switch tabs to reset this form.</p>
       </div>
     )
   }
