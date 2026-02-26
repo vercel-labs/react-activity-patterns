@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import { Nav } from '@/app/components/nav'
 
 export const metadata: Metadata = {
   title: 'Activity Patterns Demo',
@@ -18,7 +19,10 @@ export default function RootLayout({
           <header className="header">
             <h1>Activity Patterns Demo</h1>
           </header>
-          <main className="main">{children}</main>
+          <main className="main">
+            <Nav />
+            {children}
+          </main>
         </div>
       </body>
     </html>

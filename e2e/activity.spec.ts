@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 
 test.describe('Activity patterns', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/data')
   })
 
   test('selecting a product works across view switches', async ({ page }) => {
@@ -22,7 +22,7 @@ test.describe('Activity patterns', () => {
     ).toHaveAttribute('aria-selected', 'true')
   })
 
-  test('table sorting persists across tab switches', async ({ page }) => {
+  test('table sorting persists across route navigations', async ({ page }) => {
     await page.getByRole('tab', { name: 'Table View' }).click()
 
     // Sort by price
@@ -31,11 +31,11 @@ test.describe('Activity patterns', () => {
       page.getByRole('columnheader', { name: /Price/ })
     ).toHaveAttribute('aria-sort', 'ascending')
 
-    // Switch main tabs and back
-    await page.getByRole('tab', { name: 'Forms' }).click()
-    await page.getByRole('tab', { name: 'Data' }).click()
+    // Navigate to another route and back
+    await page.getByRole('link', { name: 'Forms' }).click()
+    await page.getByRole('link', { name: 'Data' }).click()
 
-    // Sort preserved
+    // Sort preserved by Cache Components
     await expect(page.getByRole('tab', { name: 'Table View' })).toHaveAttribute(
       'aria-selected',
       'true'
@@ -45,8 +45,10 @@ test.describe('Activity patterns', () => {
     ).toHaveAttribute('aria-sort', 'ascending')
   })
 
-  test('form inputs preserve state across tab switches', async ({ page }) => {
-    await page.getByRole('tab', { name: 'Forms' }).click()
+  test('form inputs preserve state across route navigations', async ({
+    page,
+  }) => {
+    await page.getByRole('link', { name: 'Forms' }).click()
 
     // Interact with form elements
     await page.getByText('Price Range').click()
@@ -54,11 +56,11 @@ test.describe('Activity patterns', () => {
     await page.getByLabel('Electronics').uncheck()
     await page.getByLabel('Home').check()
 
-    // Switch tabs and back
-    await page.getByRole('tab', { name: 'Data' }).click()
-    await page.getByRole('tab', { name: 'Forms' }).click()
+    // Navigate to another route and back
+    await page.getByRole('link', { name: 'Data' }).click()
+    await page.getByRole('link', { name: 'Forms' }).click()
 
-    // All state preserved
+    // All state preserved by Cache Components
     await expect(page.getByText('Price Range').locator('..')).toHaveAttribute(
       'open',
       ''
@@ -73,32 +75,32 @@ test.describe('Activity patterns', () => {
   test('timer pauses when hidden and resumes with preserved count', async ({
     page,
   }) => {
-    await page.getByRole('tab', { name: 'Side Effects' }).click()
+    await page.getByRole('link', { name: 'Side Effects' }).click()
 
     // Let timer run
     await page.waitForTimeout(2000)
 
-    // Switch away and back
-    await page.getByRole('tab', { name: 'Data' }).click()
-    await page.getByRole('tab', { name: 'Side Effects' }).click()
+    // Navigate away and back
+    await page.getByRole('link', { name: 'Data' }).click()
+    await page.getByRole('link', { name: 'Side Effects' }).click()
 
-    // Timer didn't reset - count preserved
+    // Timer didn't reset - count preserved by Cache Components
     await expect(page.getByText(/Active for: \d+:\d[1-9]/)).toBeVisible()
   })
 
   test('newsletter form resets after submission when hidden', async ({
     page,
   }) => {
-    await page.getByRole('tab', { name: 'Forms' }).click()
+    await page.getByRole('link', { name: 'Forms' }).click()
 
     await page.getByPlaceholder('Enter your email').fill('test@example.com')
     await page.getByRole('button', { name: 'Subscribe' }).click()
 
     await expect(page.getByText('Thanks for signing up!')).toBeVisible()
 
-    // Hide and show resets the form
-    await page.getByRole('tab', { name: 'Data' }).click()
-    await page.getByRole('tab', { name: 'Forms' }).click()
+    // Navigate away and back resets the form
+    await page.getByRole('link', { name: 'Data' }).click()
+    await page.getByRole('link', { name: 'Forms' }).click()
 
     await expect(page.getByRole('button', { name: 'Subscribe' })).toBeVisible()
     await expect(page.getByText('Thanks for signing up!')).not.toBeVisible()
