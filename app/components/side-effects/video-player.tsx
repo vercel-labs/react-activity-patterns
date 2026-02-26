@@ -25,17 +25,8 @@ export function VideoPlayer() {
     <video
       ref={videoRef}
       controls
-      poster="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&h=450&fit=crop"
-    >
-      <source
-        src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm"
-        type="video/webm"
-      />
-      <source
-        src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
-        type="video/mp4"
-      />
-      Your browser does not support the video tag.
-    </video>
+      poster="https://yfe1tsprykk0fpj7.public.blob.vercel-storage.com/video-poster.jpg"
+      src="https://yfe1tsprykk0fpj7.public.blob.vercel-storage.com/40-public-pages-mini.mp4"
+    />
   )
 }
