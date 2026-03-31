@@ -38,5 +38,5 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Learn More
 
-- [Activity Guide](https://nextjs.org/docs/app/guides/activity) - How to use the Activity component
+- [Activity Guide](https://nextjs.org/docs/app/guides/preserving-ui-state) - How to use the Activity component
 - [React Activity Reference](https://react.dev/reference/react/Activity) - Official React documentation
